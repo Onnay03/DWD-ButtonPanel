@@ -7,27 +7,21 @@
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
+    <!-- Header: titel + Random Sound -->
     <header class="page-header">
-      <h1>DWD Button Panel</h1>
-      <!-- Eigen uitbreiding: willekeurig geluid uit zoekresultaten -->
+      <div class="page-header__brand">
+        <h1>DWD Button Panel</h1>
+        <p class="page-header__subtitle">Zoek geluiden en bouw je eigen soundboard</p>
+      </div>
       <button type="button" id="random-sound-btn" class="random-sound-btn">
         Random Sound
       </button>
     </header>
 
-    <main id="app">
-      <!-- Dashboard: opgeslagen favorieten (localStorage) -->
-      <section id="dashboard" class="dashboard" aria-labelledby="dashboard-title">
-        <h2 id="dashboard-title">Mijn dashboard</h2>
-        <p id="dashboard-empty" class="dashboard__empty">
-          Nog geen favorieten. Voeg geluiden toe via de zoekresultaten.
-        </p>
-        <div id="dashboard-list" class="dashboard__list"></div>
-      </section>
-
-      <!-- Zoeken -->
-      <section class="search-section" aria-labelledby="search-title">
-        <h2 id="search-title">Zoeken</h2>
+    <main id="app" class="app">
+      <!-- Zoeksectie bovenaan -->
+      <section class="panel search-section" aria-labelledby="search-title">
+        <h2 id="search-title" class="panel__title">Zoeken</h2>
 
         <form id="search-form" class="search-form">
           <label for="search-input" class="visually-hidden">Zoek geluiden</label>
@@ -35,13 +29,29 @@
             type="search"
             id="search-input"
             name="query"
+            class="search-form__input"
             placeholder="Zoek geluiden (bijv. regen, piano)..."
             required
           />
-          <button type="submit">Zoeken</button>
+          <button type="submit" class="btn btn--primary search-form__submit">
+            Zoeken
+          </button>
         </form>
 
+        <h3 class="panel__subtitle">Zoekresultaten</h3>
         <div id="results" class="results" aria-live="polite"></div>
+      </section>
+
+      <!-- Dashboard: favorieten apart zichtbaar -->
+      <section id="dashboard" class="panel dashboard" aria-labelledby="dashboard-title">
+        <h2 id="dashboard-title" class="panel__title">Mijn dashboard</h2>
+        <p class="panel__description">
+          Je opgeslagen favorieten. Voeg geluiden toe via de zoekresultaten.
+        </p>
+        <p id="dashboard-empty" class="dashboard__empty">
+          Nog geen favorieten in je dashboard.
+        </p>
+        <div id="dashboard-list" class="dashboard__list"></div>
       </section>
     </main>
 
