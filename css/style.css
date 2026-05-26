@@ -1,0 +1,29 @@
+/* Basis reset zodat marges/paddings voorspelbaar starten */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Globale opmaak voor de pagina */
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
+  color: #222;
+  background-color: #f7f7f7;
+  padding: 2rem;
+}
+
+/* Eenvoudige ruimte onder de titel */
+header {
+  margin-bottom: 1.5rem;
+}
+
+/* Lege container zichtbaar maken als werkgebied */
+#app {
+  min-height: 200px;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1rem;
+}
