@@ -13,6 +13,7 @@ const searchInput = document.querySelector("#search-input");
 const resultsContainer = document.querySelector("#results");
 const dashboardList = document.querySelector("#dashboard-list");
 const dashboardEmpty = document.querySelector("#dashboard-empty");
+const randomSoundBtn = document.querySelector("#random-sound-btn");
 
 // Houdt bij welk geluid nu speelt (één tegelijk)
 let huidigeAudio = null;
@@ -20,6 +21,9 @@ let actieveKnop = null;
 
 // Lijst met favorieten in het geheugen
 let favorieten = [];
+
+// Laatste zoekresultaten (nodig voor Random Sound)
+let huidigeZoekresultaten = [];
 
 /**
  * Haalt favorieten op uit localStorage en zet ze in de variabele favorieten.
@@ -125,15 +129,11 @@ function zetKnopActief(knop) {
   actieveKnop = knop;
 }
 
-function togglePreview(knop, previewUrl) {
-  const speeltNu =
-    actieveKnop === knop && huidigeAudio && !huidigeAudio.paused;
-
-  if (speeltNu) {
-    stopHuidigeAudio();
-    return;
-  }
-
+/**
+ * Speelt een preview af. Stopt eerst een eventueel ander geluid.
+ * Hergebruikt door play-knoppen en Random Sound.
+ */
+function speelPreview(knop, previewUrl) {
   stopHuidigeAudio();
 
   huidigeAudio = new Audio(previewUrl);
@@ -146,8 +146,71 @@ function togglePreview(knop, previewUrl) {
       knop.textContent = "▶ Afspelen";
       actieveKnop = null;
       huidigeAudio = null;
+
+      // Random-highlight van de kaart ook verwijderen
+      const kaart = knop.closest(".sound-card--search");
+      if (kaart) {
+        kaart.classList.remove("is-random-active");
+      }
     }
   });
+}
+
+function togglePreview(knop, previewUrl) {
+  const speeltNu =
+    actieveKnop === knop && huidigeAudio && !huidigeAudio.paused;
+
+  if (speeltNu) {
+    stopHuidigeAudio();
+    return;
+  }
+
+  speelPreview(knop, previewUrl);
+}
+
+/**
+ * Verwijdert de visuele highlight van alle zoekkaarten.
+ */
+function verwijderRandomHighlight() {
+  const kaarten = document.querySelectorAll(".sound-card--search.is-random-active");
+
+  kaarten.forEach((kaart) => {
+    kaart.classList.remove("is-random-active");
+  });
+}
+
+/**
+ * Kiest een willekeurig geluid uit de huidige zoekresultaten en speelt het af.
+ * Gebruikt Math.random(), querySelectorAll en dezelfde togglePreview als play-knoppen.
+ */
+function speelRandomGeluid() {
+  // Alleen kaarten uit de huidige zoekresultaten (na een zoekactie)
+  const kaarten = document.querySelectorAll(".sound-card--search");
+
+  if (kaarten.length === 0 || huidigeZoekresultaten.length === 0) {
+    alert("Zoek eerst naar geluiden voordat je Random Sound gebruikt.");
+    return;
+  }
+
+  // Zelfde index in DOM en in huidigeZoekresultaten-array
+  const aantal = Math.min(kaarten.length, huidigeZoekresultaten.length);
+  const randomIndex = Math.floor(Math.random() * aantal);
+  const kaart = kaarten[randomIndex];
+  const gekozenGeluid = huidigeZoekresultaten[randomIndex];
+
+  const playKnop = kaart.querySelector(".sound-card__play-btn");
+  const previewUrl = haalPreviewUrl(gekozenGeluid);
+
+  if (!playKnop || !previewUrl) {
+    return;
+  }
+
+  // Visuele highlight op de gekozen kaart
+  verwijderRandomHighlight();
+  kaart.classList.add("is-random-active");
+
+  // Exact dezelfde functie als bij klik op ▶ Afspelen (stopt vorig geluid via togglePreview)
+  togglePreview(playKnop, previewUrl);
 }
 
 function haalWaveformUrl(geluid) {
@@ -156,6 +219,17 @@ function haalWaveformUrl(geluid) {
   }
 
   return geluid.images.waveform_m || geluid.images.waveform_l || null;
+}
+
+/**
+ * Haalt de preview-URL op (zelfde bron als de play-knoppen).
+ */
+function haalPreviewUrl(geluid) {
+  if (!geluid.previews) {
+    return null;
+  }
+
+  return geluid.previews["preview-hq-mp3"] || geluid.previews["preview-lq-mp3"];
 }
 
 /**
@@ -186,14 +260,16 @@ function vulKaartBasis(kaart, geluid) {
  * Maakt een play-knop die het preview-geluid afspelen kan.
  */
 function maakPlayKnop(geluid) {
-  const previewUrl = geluid.previews["preview-hq-mp3"];
+  const previewUrl = haalPreviewUrl(geluid);
   const playKnop = document.createElement("button");
   playKnop.type = "button";
   playKnop.className = "sound-card__play-btn";
   playKnop.textContent = "▶ Afspelen";
 
   playKnop.addEventListener("click", () => {
-    togglePreview(playKnop, previewUrl);
+    if (previewUrl) {
+      togglePreview(playKnop, previewUrl);
+    }
   });
 
   return playKnop;
@@ -256,6 +332,7 @@ function updateFavorietKnoppen() {
 function maakGeluidKaart(geluid) {
   const kaart = document.createElement("article");
   kaart.className = "sound-card sound-card--search";
+  kaart.dataset.soundId = String(geluid.id);
 
   vulKaartBasis(kaart, geluid);
 
@@ -316,9 +393,13 @@ function toonDashboard() {
 
 function toonResultaten(geluiden) {
   stopHuidigeAudio();
+  verwijderRandomHighlight();
   resultsContainer.innerHTML = "";
 
-  if (!geluiden || geluiden.length === 0) {
+  // Bewaar resultaten voor Random Sound
+  huidigeZoekresultaten = geluiden || [];
+
+  if (huidigeZoekresultaten.length === 0) {
     const bericht = document.createElement("p");
     bericht.className = "results-message";
     bericht.textContent = "Geen geluiden gevonden. Probeer een andere zoekterm.";
@@ -340,6 +421,7 @@ async function handleZoeken(event) {
   }
 
   stopHuidigeAudio();
+  huidigeZoekresultaten = [];
   resultsContainer.innerHTML = "<p class=\"results-message\">Zoeken...</p>";
 
   try {
@@ -355,6 +437,9 @@ async function handleZoeken(event) {
 
 // Event listener voor zoeken
 searchForm.addEventListener("submit", handleZoeken);
+
+// Event listener voor Random Sound
+randomSoundBtn.addEventListener("click", speelRandomGeluid);
 
 // Bij laden van de pagina: favorieten uit localStorage halen en tonen
 laadFavorieten();

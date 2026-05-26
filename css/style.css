@@ -13,8 +13,48 @@ body {
   padding: 2rem;
 }
 
-header {
+/* Kopregel met titel en Random Sound-knop */
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
   margin-bottom: 1.5rem;
+}
+
+.page-header h1 {
+  margin: 0;
+}
+
+/* Random Sound-knop: valt op bovenaan de pagina */
+.random-sound-btn {
+  padding: 0.75rem 1.25rem;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #7b2cbf, #e85d04);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(123, 44, 191, 0.35);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.random-sound-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(123, 44, 191, 0.45);
+}
+
+.random-sound-btn:active {
+  transform: translateY(0);
+}
+
+/* Gekozen kaart bij Random Sound */
+.sound-card--search.is-random-active {
+  border-color: #7b2cbf;
+  box-shadow: 0 0 0 3px rgba(123, 44, 191, 0.35);
+  background-color: #f8f0ff;
 }
 
 #app {
