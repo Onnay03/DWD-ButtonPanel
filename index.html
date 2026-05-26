@@ -4,20 +4,43 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>DWD Button Panel</title>
-
-    <!-- Koppeling naar de externe stylesheet -->
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
-    <!-- Eenvoudige paginatitel -->
     <header>
       <h1>DWD Button Panel</h1>
     </header>
 
-    <!-- Lege main-container: hier komt later de applicatie-inhoud -->
-    <main id="app"></main>
+    <main id="app">
+      <!-- Dashboard: opgeslagen favorieten (localStorage) -->
+      <section id="dashboard" class="dashboard" aria-labelledby="dashboard-title">
+        <h2 id="dashboard-title">Mijn dashboard</h2>
+        <p id="dashboard-empty" class="dashboard__empty">
+          Nog geen favorieten. Voeg geluiden toe via de zoekresultaten.
+        </p>
+        <div id="dashboard-list" class="dashboard__list"></div>
+      </section>
 
-    <!-- Koppeling naar extern JavaScript-bestand -->
+      <!-- Zoeken -->
+      <section class="search-section" aria-labelledby="search-title">
+        <h2 id="search-title">Zoeken</h2>
+
+        <form id="search-form" class="search-form">
+          <label for="search-input" class="visually-hidden">Zoek geluiden</label>
+          <input
+            type="search"
+            id="search-input"
+            name="query"
+            placeholder="Zoek geluiden (bijv. regen, piano)..."
+            required
+          />
+          <button type="submit">Zoeken</button>
+        </form>
+
+        <div id="results" class="results" aria-live="polite"></div>
+      </section>
+    </main>
+
     <script src="js/script.js"></script>
   </body>
 </html>

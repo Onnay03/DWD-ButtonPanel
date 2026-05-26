@@ -1,11 +1,10 @@
-/* Basis reset zodat marges/paddings voorspelbaar starten */
+/* Basis reset */
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-/* Globale opmaak voor de pagina */
 body {
   font-family: Arial, sans-serif;
   line-height: 1.5;
@@ -14,16 +13,221 @@ body {
   padding: 2rem;
 }
 
-/* Eenvoudige ruimte onder de titel */
 header {
   margin-bottom: 1.5rem;
 }
 
-/* Lege container zichtbaar maken als werkgebied */
 #app {
-  min-height: 200px;
   background-color: #fff;
   border: 1px solid #ddd;
   border-radius: 8px;
   padding: 1rem;
+}
+
+/* Sectiekoppen */
+#app h2 {
+  font-size: 1.15rem;
+  margin-bottom: 0.75rem;
+}
+
+/* Dashboard-sectie */
+.dashboard {
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.dashboard__empty {
+  color: #666;
+  font-style: italic;
+  margin-bottom: 0.5rem;
+}
+
+.dashboard__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+/* Dashboard-kaarten visueel onderscheiden */
+.sound-card--dashboard {
+  border-color: #4a6fa5;
+  background-color: #f0f5fc;
+}
+
+.search-section {
+  margin-top: 0.5rem;
+}
+
+/* Zoekformulier */
+.search-form {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.search-form input {
+  flex: 1;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.search-form button {
+  padding: 0.5rem 1rem;
+  border: 1px solid #333;
+  border-radius: 4px;
+  background-color: #333;
+  color: #fff;
+  cursor: pointer;
+}
+
+.search-form button:hover {
+  background-color: #555;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* Raster met geluidskaarten */
+.results {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+/* Eén kaart per geluid — duidelijk als blok/knop */
+.sound-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 2px solid #ccc;
+  border-radius: 10px;
+  background-color: #fafafa;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.sound-card:hover {
+  border-color: #999;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.sound-card__title {
+  font-size: 1rem;
+  font-weight: bold;
+  line-height: 1.3;
+}
+
+.sound-card__duration {
+  color: #555;
+  font-size: 0.9rem;
+}
+
+/* Waveform-afbeelding van Freesound */
+.sound-card__waveform {
+  width: 100%;
+  height: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background-color: #fff;
+}
+
+/* Rij met knoppen onderaan een kaart */
+.sound-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+/* Play-knop */
+.sound-card__play-btn {
+  flex: 1;
+  min-width: 120px;
+  padding: 0.6rem 1rem;
+  border: 2px solid #333;
+  border-radius: 6px;
+  background-color: #fff;
+  font-size: 0.95rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.sound-card__play-btn:hover {
+  background-color: #eee;
+}
+
+/* Visuele status: deze knop speelt nu */
+.sound-card__play-btn.is-active {
+  background-color: #2a7a3e;
+  border-color: #2a7a3e;
+  color: #fff;
+}
+
+.sound-card__play-btn.is-active:hover {
+  background-color: #236832;
+  border-color: #236832;
+}
+
+/* Favoriet-knop op zoekresultaten */
+.sound-card__favoriet-btn {
+  flex: 1;
+  min-width: 120px;
+  padding: 0.6rem 0.75rem;
+  border: 2px solid #c9a227;
+  border-radius: 6px;
+  background-color: #fffbea;
+  font-size: 0.9rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.sound-card__favoriet-btn:hover:not(:disabled) {
+  background-color: #fff3c4;
+}
+
+.sound-card__favoriet-btn.is-favoriet,
+.sound-card__favoriet-btn:disabled {
+  border-color: #999;
+  background-color: #eee;
+  color: #555;
+  cursor: default;
+}
+
+/* Verwijder-knop op dashboard-items */
+.sound-card__remove-btn {
+  flex: 1;
+  min-width: 120px;
+  padding: 0.6rem 0.75rem;
+  border: 2px solid #a33;
+  border-radius: 6px;
+  background-color: #fff;
+  color: #a33;
+  font-size: 0.9rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.sound-card__remove-btn:hover {
+  background-color: #fee;
+}
+
+.results-message {
+  color: #666;
+  grid-column: 1 / -1;
+}
+
+.results-error {
+  color: #a00;
+  grid-column: 1 / -1;
 }
